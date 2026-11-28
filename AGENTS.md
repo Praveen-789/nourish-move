@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App decisions
+
+- Keep tracker demo assignments and completion state in shared client-side React state; do not persist or add server storage for the demo.

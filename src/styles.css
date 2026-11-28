@@ -164,3 +164,46 @@
 @theme inline {
   --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
 }
+
+@layer components {
+  .care-panel {
+    @apply rounded-3xl border bg-card;
+    box-shadow: 0 14px 36px -28px oklch(0.23 0.05 154 / 45%);
+  }
+
+  .care-banner {
+    @apply rounded-3xl border;
+    background: linear-gradient(115deg, var(--secondary), var(--card) 85%);
+  }
+
+  .signin-story {
+    background:
+      radial-gradient(ellipse at 95% 10%, oklch(0.49 0.11 150), transparent 65%),
+      linear-gradient(145deg, oklch(0.34 0.075 155), oklch(0.23 0.045 157));
+    color: oklch(0.98 0.02 125);
+  }
+
+  .completion-meter {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: var(--background);
+  }
+
+  .completion-meter::-webkit-progress-bar {
+    background: var(--background);
+  }
+
+  .completion-meter::-webkit-progress-value {
+    border-radius: 9999px;
+    background: var(--primary);
+  }
+
+  .completion-meter::-moz-progress-bar {
+    border-radius: 9999px;
+    background: var(--primary);
+  }
+}

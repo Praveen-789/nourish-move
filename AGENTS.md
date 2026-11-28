@@ -20,4 +20,4 @@
 
 ## App decisions
 
-- The current tracker UI in `src/routes/index.tsx` is a mock-up with in-memory demo data. It will be replaced once the Spring Boot API exists; do not invest in persisting its state.
+- The current tracker UI in `src/components/tracker-app.tsx` is a mock-up with in-memory demo data. It will be replaced once the Spring Boot API exists; do not invest in persisting its state.

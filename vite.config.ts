@@ -2,17 +2,18 @@ import { defineConfig } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import tsConfigPaths from "vite-tsconfig-paths";
-import { nitro } from "nitro/vite";
 
 export default defineConfig({
   plugins: [
     tailwindcss(),
-    // Resolves the "@/..." alias from tsconfig.json paths.
-    tsConfigPaths({ projects: ["./tsconfig.json"] }),
     tanstackStart({
-      // Use src/server.ts as the SSR entry so the error wrapper there runs on every request.
-      server: { entry: "server" },
+      // Client-side rendering. The build prerenders one HTML shell (root route only, no page
+      // content) to dist/client/index.html; every route renders in the browser from there.
+      // Hosting serves index.html for any path that is not a static file (see vercel.json).
+      spa: {
+        enabled: true,
+        prerender: { outputPath: "/index", crawlLinks: false },
+      },
       // Fail the build if client code imports server-only modules.
       importProtection: {
         behavior: "error",
@@ -22,12 +23,12 @@ export default defineConfig({
         },
       },
     }),
-    // Deploy target. Build output lands in .vercel/output (Vercel Build Output API v3).
-    nitro({ preset: "vercel" }),
     viteReact(),
   ],
   resolve: {
-    // One copy of React and Query at runtime; duplicates break hooks and SSR hydration.
+    // Resolves the "@/..." alias from tsconfig.json paths (built into Vite 8).
+    tsconfigPaths: true,
+    // One copy of React and Query at runtime; duplicates break hooks.
     dedupe: [
       "react",
       "react-dom",

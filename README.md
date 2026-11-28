@@ -13,10 +13,11 @@ Daily nutrition and movement tracker.
 
 ## Stack
 
-- [TanStack Start](https://tanstack.com/start) with server-side rendering
+- [TanStack Start](https://tanstack.com/start) in SPA mode (client-side rendering, file-based routing)
 - React 19, TypeScript, Vite 8
 - Tailwind CSS 4 and shadcn/ui components
-- Deployed on Vercel via [nitro](https://nitro.build)
+- Deployed on Vercel as static files (see `vercel.json`)
+- Backend: separate Spring Boot + PostgreSQL API (in progress)
 
 ## Development
 
@@ -27,9 +28,9 @@ npm install
 npm run dev        # http://localhost:8080
 npm test           # vitest
 npm run lint
-npm run build      # writes .vercel/output
+npm run build      # writes dist/client (static site)
 ```
 
 ## Deploy
 
-The project builds for Vercel out of the box. Import the repository in Vercel, set Framework Preset to **Other**, leave Build Command as `npm run build` and Output Directory empty, and set the Node.js version to 22.x.
+Import the repository in Vercel and deploy. `vercel.json` already sets the build command, the `dist/client` output directory, the SPA fallback rewrite to `index.html`, and cache headers, so no dashboard settings are needed.

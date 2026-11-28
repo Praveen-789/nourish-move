@@ -144,7 +144,11 @@ export function TrackerApp() {
                 size="sm"
                 aria-pressed={role === "dietitian"}
                 onClick={() => setRole("dietitian")}
-                className={role === "dietitian" ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "text-muted-foreground"}
+                className={
+                  role === "dietitian"
+                    ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground"
+                    : "text-muted-foreground"
+                }
               >
                 Dietitian
               </Button>
@@ -154,7 +158,11 @@ export function TrackerApp() {
                 size="sm"
                 aria-pressed={role === "client"}
                 onClick={() => setRole("client")}
-                className={role === "client" ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "text-muted-foreground"}
+                className={
+                  role === "client"
+                    ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground"
+                    : "text-muted-foreground"
+                }
               >
                 Client
               </Button>
@@ -253,12 +261,7 @@ export function TrackerApp() {
                 {dailyProgress.done} of {dailyProgress.total} items checked off today
               </div>
               <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                <ReadOnlyGroup
-                  title="Meals"
-                  type="meal"
-                  items={meals}
-                  completed={completed}
-                />
+                <ReadOnlyGroup title="Meals" type="meal" items={meals} completed={completed} />
                 <ReadOnlyGroup
                   title="Movement"
                   type="movement"
@@ -451,9 +454,7 @@ function ReadOnlyGroup({
             </div>
             <span
               className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${
-                completed[item.id]
-                  ? "bg-secondary text-primary"
-                  : "bg-muted text-muted-foreground"
+                completed[item.id] ? "bg-secondary text-primary" : "bg-muted text-muted-foreground"
               }`}
             >
               {completed[item.id] ? "Done" : "Upcoming"}
@@ -565,7 +566,9 @@ function ClientChecklist({
                 <Icon className="size-4" aria-hidden="true" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className={`truncate text-sm font-medium ${isComplete ? "text-muted-foreground" : ""}`}>
+                <p
+                  className={`truncate text-sm font-medium ${isComplete ? "text-muted-foreground" : ""}`}
+                >
                   {item.title}
                 </p>
                 <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
@@ -585,7 +588,11 @@ function ClientChecklist({
                     : "border-border bg-card text-muted-foreground hover:border-primary hover:text-primary"
                 }`}
               >
-                {isComplete ? <Check aria-hidden="true" /> : <span className="sr-only">Complete</span>}
+                {isComplete ? (
+                  <Check aria-hidden="true" />
+                ) : (
+                  <span className="sr-only">Complete</span>
+                )}
               </Button>
             </li>
           );

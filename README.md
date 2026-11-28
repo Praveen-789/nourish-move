@@ -1,36 +1,35 @@
 # Nourish & Move
 
-Daily nutrition and movement tracker
+Daily nutrition and movement tracker.
 
-Experience:
-- Replace the home-page placeholder with a working, responsive tracking app.
-- Add a role switcher so the same sample account can be viewed as a dietitian or a client.
+## Features
+
+- Role switcher so the same sample account can be viewed as a dietitian or a client.
 - Dietitian view: client overview, daily completion summaries, and an assignment editor for meals and exercises.
-- Client view: today's meal and movement checklist with completion toggles and a daily progress summary. The client cannot edit the dietitian's assigned data—assigned meals and exercises are read-only for the client, with completion toggles only; editing assignments is exclusive to the dietitian.
-- Keep sample data and interactions in local React state backed by shared state so dietitian updates reflect immediately in the client view, and both views are testable without sign-in or setup. Include a reset demo data button.
+- Client view: today's meal and movement checklist with completion toggles and a daily progress summary. Assigned meals and exercises are read-only for the client; only the dietitian edits assignments.
+- Sample data and interactions live in shared client-side React state, so dietitian updates show immediately in the client view. Both views work without sign-in or setup. A reset button restores the demo data.
+- Responsive layout with semantic design tokens and a visual daily completion indicator.
+- Installable as a PWA (manifest and icons in `public/`).
 
-Technical details:
-- Build a responsive layout with semantic design tokens.
-- Keep mock assignments and local completion state in frontend state; no backend or persistence is included.
-- Include a visual daily completion progress indicator.
+## Stack
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/fe3dd6d8-98a4-4b39-adaa-45220df027ba).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- [TanStack Start](https://tanstack.com/start) with server-side rendering
+- React 19, TypeScript, Vite 8
+- Tailwind CSS 4 and shadcn/ui components
+- Deployed on Vercel via [nitro](https://nitro.build)
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requires Node.js 22 and npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+npm install
+npm run dev        # http://localhost:8080
+npm test           # vitest
+npm run lint
+npm run build      # writes .vercel/output
 ```
+
+## Deploy
+
+The project builds for Vercel out of the box. Import the repository in Vercel, set Framework Preset to **Other**, leave Build Command as `npm run build` and Output Directory empty, and set the Node.js version to 22.x.

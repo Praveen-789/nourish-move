@@ -17,4 +17,5 @@
 ## App decisions
 
 - Keep tracker demo assignments and completion state in shared client-side React state; do not persist or add server storage for the demo.
-- Keep PWA install metadata in the root route and static public assets; add service workers only when offline support is explicitly requested.
+- Keep PWA install metadata in the root route and static public assets.
+- `public/sw.js` is a hand-written service worker (no build plugin): network-first for pages, cache-first for hashed `/assets/*`, stale-while-revalidate for other static files. It is registered from the root route in production builds only. Bump `CACHE_VERSION` there when caching rules change.

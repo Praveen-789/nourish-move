@@ -9,7 +9,7 @@ Daily nutrition and movement tracker.
 - Client view: today's meal and movement checklist with completion toggles and a daily progress summary. Assigned meals and exercises are read-only for the client; only the dietitian edits assignments.
 - Sample data and interactions live in shared client-side React state, so dietitian updates show immediately in the client view. Both views work without sign-in or setup. A reset button restores the demo data.
 - Responsive layout with semantic design tokens and a visual daily completion indicator.
-- Installable as a PWA (manifest and icons in `public/`).
+- Installable PWA with offline support: manifest and icons in `public/`, service worker in `public/sw.js` (network-first pages, cached assets).
 
 ## Stack
 

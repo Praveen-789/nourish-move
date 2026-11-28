@@ -32,3 +32,4 @@ use the editor.
 ## App decisions
 
 - Keep tracker demo assignments and completion state in shared client-side React state; do not persist or add server storage for the demo.
+- Keep PWA install metadata in the root route and static public assets; add service workers only when offline support is explicitly requested.
